@@ -48,20 +48,32 @@ pip install -r requirements.txt
 intellidata-ai-assistant/
 │
 ├── app/
-│   ├── main.py                 # Streamlit app entry
-│   ├── agent_orchestrator.py   # LangGraph workflow
-│   ├── data_agent.py           # Data preprocessing agent
-│   ├── insights_agent.py       # Analysis agent
-│   ├── visualization_agent.py  # Visualization agent
-│   ├── ml_agent.py             # Optional ML model agent
-│   └── utils.py                # Helper functions
+│   ├── __init__.py
+│   ├── main.py                 # FastAPI entry point
+│   ├── routes/
+│   │   ├── __init__.py
+│   │   ├── health.py           # Health check endpoint
+│   │   ├── dataset.py          # Upload & process dataset
+│   │   └── query.py            # Run queries
+│   ├── agents/
+│   │   ├── __init__.py
+│   │   ├── orchestrator.py     # LangGraph workflow
+│   │   ├── data_agent.py       # Data processing
+│   │   ├── insights_agent.py   # Insights generation
+│   │   ├── visualization_agent.py # Visualization
+│   │   └── ml_agent.py         # ML modeling
+│   └── utils.py
 │
-├── data/                       # Sample dataset(s)
+├── frontend/
+│   ├── streamlit_app.py        # Optional frontend
+│
+├── data/
+│   └── .gitkeep
 │
 ├── requirements.txt
+├── Dockerfile
 ├── README.md
-└── Dockerfile
-```
+└── .env.example                # For API keys
 ---
 
 
